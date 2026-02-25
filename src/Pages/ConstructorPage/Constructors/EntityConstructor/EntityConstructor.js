@@ -4,6 +4,7 @@ import EntityCard from "./EntityCard";
 import LevelForm from "./Forms/LevelForm";
 import Loader from "../../../Static/Loader/Loader";
 import TaskForm from "./Forms/TaskForm";
+import s from './entity-constructor.module.css'
 
 const EntityConstructor = ({setEntity, setIsLoad, setErrorMessage, entityName, entities, tasks, additionalTasks}) => {
     const [activeEntity, setActiveEntity] = useState(null)

@@ -1,13 +1,15 @@
 import React, {useState} from 'react';
-import s from "../GameConstructor/GameCard/GameCard.module.css";
+import s from "./entity-constructor.module.css";
 
 const EntityCard = ({entity, deleteEntity, updatedEntity}) => {
     const [isDel, setIsDel] = useState(false)
     return (
         <div className={s.wrapper}>
             <div>{entity.title}</div>
-            <div>Описание: </div>
+            <div className={s.titleField}>Описание: </div>
             <div>{entity.description}</div>
+            {entity.helpTask? <div className={s.help}>Подсказка есть</div>:<></>}
+
             {isDel?<div>Удалено</div>:
                 <>
                     <div onClick={()=>{updatedEntity(entity)}}

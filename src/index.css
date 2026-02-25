@@ -1,3 +1,6 @@
+:root{
+  --base-color: #0f3272;
+}
 body {
   margin: 0;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',

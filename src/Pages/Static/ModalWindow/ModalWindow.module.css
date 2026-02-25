@@ -37,13 +37,13 @@
 
 .btn_ok{
     cursor: pointer;
-    border:1px solid #16167e;
+    border:1px solid var(--base-color);
     border-radius: 5px;
     padding: 4px;
     margin: 10px;
 }
 
 .btn_ok:hover{
-    background-color:#16167e;
+    background-color:var(--base-color);
     color: white;
 }

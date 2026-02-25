@@ -6,6 +6,7 @@ import EntityConstructor from "./Constructors/EntityConstructor/EntityConstructo
 import entityService from "../../Service/EntityService";
 import Loader from "../Static/Loader/Loader";
 import ModalWindow from "../Static/ModalWindow/ModalWindow";
+import RoutConstructorComponent from "./Constructors/RoutConstructor/RoutConstructor.component";
 
 const ConstructorPage = () => {
     const [pointMenu, setPointMenu] = useState('none')
@@ -63,6 +64,7 @@ const ConstructorPage = () => {
     const points = [
         // {point:'user', pointName:'Пользователи'},
         {point:'game', pointName:'Игры'},
+        {point:'rout', pointName:'Маршрут'},
         {point:'level', pointName:'Локации'},
         {point:'task', pointName:'Задания'},
         {point:'additionalTask', pointName:'Дополнительные задания'},
@@ -73,6 +75,7 @@ const ConstructorPage = () => {
             <MenuComponent setPoint={setPointMenu} activePoint={pointMenu} points={points}/>
 
             {pointMenu?.point === "game"&& <GameConstructor games={games} levels={levels} setGames={setGames} setIsLoad={setIsLoad} gameEntityName={gameEntityName} levelEntityName={levelEntityName} setErrorMessage={setErrorMessage} />}
+            {pointMenu?.point === "rout"&& <RoutConstructorComponent gameEntityName={gameEntityName} setErrorMessage={setErrorMessage} setIsLoad={setIsLoad} games={games} setGames={setGames} levels={levels} />}
             {pointMenu?.point === "level"&&  <EntityConstructor additionalTasks={additionalTasks} tasks={tasks} entities={levels} setEntity={setLevels} setIsLoad={setIsLoad} setErrorMessage={setErrorMessage} entityName={levelEntityName}  />}
             {pointMenu?.point === "task"&&  <EntityConstructor entities={tasks} entityName={taskEntityName} setEntity={setTasks} setIsLoad={setIsLoad} setErrorMessage={setErrorMessage} />}
             {pointMenu?.point === "additionalTask"&& <EntityConstructor entities={additionalTasks} entityName={additionalTaskEntityName} setEntity={setAdditionalTasks} setIsLoad={setIsLoad} setErrorMessage={setErrorMessage} /> }

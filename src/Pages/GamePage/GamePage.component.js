@@ -3,6 +3,7 @@ import entityService from "../../Service/EntityService";
 import ModalWindow from "../Static/ModalWindow/ModalWindow";
 import Loader from "../Static/Loader/Loader";
 import s from "./game-page.module.css";
+import supportService from "../../Service/SupportService";
 
 const GamePageComponent = () => {
     const [games, setGames] = useState([])
@@ -12,6 +13,7 @@ const GamePageComponent = () => {
     const [additionalTasks, setAdditionalTasks] = useState(null)
     const [isLoad, setIsLoad] = useState(false)
     const [errorMessage, setErrorMessage] = useState('')
+    const [selectGame, setSelectGame] = useState(null)
 
     useEffect(()=>{
         init()
@@ -56,6 +58,12 @@ const GamePageComponent = () => {
     const loadGames = async () => {
         const resultGames = await entityService.getAll(gameEntityName)
         setGames(resultGames)
+        const gameOpenedId = localStorage.getItem("game")
+        const gameOpened = gameOpenedId? resultGames?.find(g=>g.id === gameOpenedId):null
+        if (gameOpened){
+            return setSelectGame(gameOpened)
+        }
+        setSelectGame(resultGames.length>0?resultGames[0]:null)
     }
 
     const loadTasks = async () => {
@@ -68,6 +76,14 @@ const GamePageComponent = () => {
         setAdditionalTasks(result)
     }
 
+    const deleteLog = async (logGame)=>{
+        await entityService.delete("log_game", logGame.id)
+        setLogGames(logGames.filter(l=>l.id !== logGame.id))
+    }
+
+
+    const filterLogGames = selectGame && logGames?.length? logGames.filter(g=>g.gameId === selectGame.id) : []
+
     const points = [
         // {point:'user', pointName:'Пользователи'},
         {point:'game', pointName:'Игры'},
@@ -78,22 +94,52 @@ const GamePageComponent = () => {
 
     return (
         <div className={s.wrapper}>
-            {isLoad && logGames.map((logGame)=>{
+            <div className={'btn'} onClick={init}>Обновить</div>
+            {isLoad && selectGame && games?.length?
+                <select value={selectGame?.id} onChange={e=>setSelectGame(games.find(g=>g.id === e.target.value))}>
+                    {
+                        games.map((game)=>{
+                            return (
+                                <option value={game.id} key={"select_game_"+game.id}>{game.title}</option>
+                            )
+                        })
+                    }
+                </select>:<></>
+
+            }
+            {!filterLogGames?.length?<div>Нет логов</div>:<></>}
+            {isLoad && filterLogGames.map((logGame)=>{
                 const game = getGameById(logGame.gameId)
                             return (
                                 <div key={logGame.id}>
-                                    <div>{game.title}</div>
-                                    <div>{logGame.created}</div>
-                                    <table>
+                                    <div className={s.title}>{game?.title??""}</div>
+                                    <div>{supportService.getLocalDateTime(new Date(logGame.created), true)} <span className={s.deleteResult} onClick={()=>{
+                                       if (window.confirm("Удалить лог?")) {
+                                            deleteLog(logGame)
+                                       }
+                                    }
+                                    }>Удалить результат</span></div>
+                                    <table className={s.table}>
                                         <tbody>
-                                    {logGame.result?.map((resultTeam, index)=>{
-                                        return (
-                                            <tr key={logGame.id + index}>
-                                                <td>{resultTeam.team.name}</td>
-                                                <td>{resultTeam.score}</td>
-                                            </tr>
-                                        )
-                                    })}
+                                            {logGame.result?.map((resultTeam, index)=>{
+                                                return (
+                                                    <tr key={logGame.id + index}>
+                                                        <td>{resultTeam.team.name}</td>
+                                                        <td>{resultTeam.score}</td>
+                                                        <td>
+                                                            {resultTeam.logs?.map((logItem, index)=>{
+                                                                return (<tr key={logGame.id+index}>
+                                                                    <td>{supportService.getLocalDateTime(new Date(logItem.created), true)}</td>
+                                                                    <td>{levels.find(l=>l.id===logItem.levelId)?.title}</td>
+                                                                    <td>{logItem.success?"+":"-"}</td>
+                                                                    <td>{logItem.score}</td>
+                                                                    <td>{logItem.enteredWords.join(", ")}</td>
+                                                                </tr>)
+                                                            })}
+                                                        </td>
+                                                    </tr>
+                                                )
+                                            })}
                                         </tbody>
                                     </table>
                                 </div>

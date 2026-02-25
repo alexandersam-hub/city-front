@@ -1,0 +1,26 @@
+.wrapper{
+    text-align: left;
+    margin: 10px;
+    padding: 20px;
+}
+
+.titleField{
+    font-weight: 600;
+    margin-top: 20px;
+}
+
+.localBtn{
+    color: rgba(0, 0, 0, 0.64);
+    cursor: pointer;
+    text-decoration: underline;
+}
+.itemCheckedList{
+    cursor: pointer;
+}
+.itemCheckedList:hover{
+    font-weight: 600;
+}
+.input_box{
+    padding: 5px;
+    width: 300px;
+}

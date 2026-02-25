@@ -2,7 +2,7 @@
 .point{
     display: inline-block;
     margin: 10px 2px;
-    border: 3px solid #61dafb;
+    border: 3px solid var(--base-color);
     padding: 5px;
     border-radius: 5px;
     cursor: pointer;
@@ -10,5 +10,7 @@
 }
 
 .activePoint{
-    background-color: rgba(97, 218, 251, 0.42);
+    background-color: var(--base-color);
+    color: rgba(255, 255, 255, 0.91);
+    font-weight: 600;
 }

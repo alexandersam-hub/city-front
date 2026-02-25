@@ -1,5 +1,5 @@
 .btn_add_row{
-    border: 3px solid #61dafb;
+    border: 3px solid var(--base-color);
     height: 28px;
     line-height: 28px;
     width: 180px;
